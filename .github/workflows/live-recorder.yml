@@ -12,10 +12,13 @@ jobs:
         with:
           python-version: "3.11"
       - name: Record liquidity, buyers and sellers for new liquid pools (5.5 hours)
-        run: python live_recorder.py --out data/live --minutes 330 --min-liq-usd 5000
+        run: |
+          mkdir -p data/live
+          python live_recorder.py --out data/live --minutes 330 --min-liq-usd 5000
       - name: Save to the repo
         if: always()
         run: |
+          mkdir -p data/live
           rm -rf data/live/.work
           git config user.name "collector"
           git config user.email "collector@users.noreply.github.com"
